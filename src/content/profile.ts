@@ -134,6 +134,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     title: "AI certifications",
     items: [
+      { name: "Getting Started with Generative AI", issuer: "IBM SkillsBuild", date: "Nov 2026", href: "https://www.credly.com/badges/f9586185-dc8d-4acc-aa42-94c7b95d8115" },
       { name: "Scope AI Solutions", issuer: "OpenAI Academy", date: "Nov 2026", href: "https://oaiacademy.credential.net/af011026-7214-4ec9-85da-780b6fa1ae7b" },
       { name: "Foundations in Generative AI", issuer: "IBM SkillsBuild", date: "Nov 2026" },
       { name: "Building effective human-agent teams (beta)", issuer: "Claude Academy (Anthropic)", date: "Nov 2026", href: "https://academy.claude.com/verify/c0b18a120591ca2f9293ab033b9e3bb0" },
