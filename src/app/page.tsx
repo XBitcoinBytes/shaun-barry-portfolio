@@ -591,7 +591,7 @@ export default function Home() {
                   <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft font-mono text-[11px] font-semibold text-accent">₿</span>
                   <h3 className="text-lg font-semibold leading-tight tracking-tight">BitcoinBytes</h3>
                 </div>
-                <p className="mt-3 text-sm leading-snug text-ink-2">Sound, unbiased Bitcoin education in small pieces: site, newsletter, YouTube and X.</p>
+                <p className="mt-3 text-sm leading-snug text-ink-2">Sound, unbiased Bitcoin education in small pieces: site, YouTube and X.</p>
                 <p className="mt-2 text-xs leading-relaxed text-muted"><span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">My role</span>I set the editorial standard and topics, directed AI tools to build the site and draft content, and approve what gets published.</p>
                 <div className="mt-auto pt-4">
                   <a href="https://bitcoinbytes.org" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">bitcoinbytes.org <Arrow className="size-3.5" /></a>

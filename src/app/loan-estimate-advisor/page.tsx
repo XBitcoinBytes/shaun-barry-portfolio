@@ -109,11 +109,21 @@ export default function LoanEstimateAdvisorPage() {
           </div>
 
           <section className="mt-8 grid gap-6 border-t border-line pt-7 md:grid-cols-3 lg:mt-16 lg:pt-12">
-            {[
-              ["What a full version adds", "Upload a PDF or photo, extract fields automatically, and explain every line of the borrower’s real estimate."],
+            {([
+              [
+                "What a full version adds",
+                <>
+                  The full version is live as{" "}
+                  <a href="https://loanestimatecheck.com" className="text-accent underline underline-offset-2">
+                    Loan Estimate Check
+                  </a>
+                  : upload a Loan Estimate PDF and it reads the fields in your browser, flags problems, and shows which
+                  fees you can negotiate.
+                </>,
+              ],
               ["Designed for trust", "Every explanation points back to the exact line on the form. No black boxes, no product pushing."],
               ["Humans in the loop", "The advisor educates and prepares questions. Licensed loan officers advise and decide."],
-            ].map(([t, d]) => (
+            ] as [string, React.ReactNode][]).map(([t, d]) => (
               <div key={t}>
                 <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{t}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{d}</p>

@@ -100,7 +100,7 @@ export default function MortgageEvalSitePage() {
             </div>
             <div className="grid grid-cols-2 gap-3 lg:col-span-4">
               <Stat n="78" label="questions on the open-source mortgage benchmark" />
-              <Stat n="12" label="models being tested" />
+              <Stat n="12" label="models listed on the leaderboard, 1 with an official score so far" />
               <Stat n="No-gate PDF" label="results you can download without signing up" />
               <Stat n={mortgageEvalSite.status} label="at mortgageeval.com" />
             </div>
@@ -113,8 +113,8 @@ export default function MortgageEvalSitePage() {
             <div className="lg:col-span-8 max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink-2">
               <p>
                 MortgageEval lets a visitor paste an AI assistant&apos;s answer to a real borrower mortgage question and
-                see how it scores. The homepage leads with that test. A leaderboard of 12 models being tested sits
-                underneath as supporting evidence, and a category weight toggle lets a visitor decide which parts of
+                see how it scores. The homepage leads with that test. A leaderboard listing 12 models (one official grading-v2 score so far; the
+                others archived or pending re-scoring) sits underneath as supporting evidence, and a category weight toggle lets a visitor decide which parts of
                 the score matter most.
               </p>
               <p>
