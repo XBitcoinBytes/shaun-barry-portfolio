@@ -7,7 +7,7 @@ import { MortgageEvalLaunchCta } from "@/components/MortgageEvalLaunchCta";
 import { loanEstimateCheckSite, mortgageEvalSite } from "@/content/siteLinks";
 
 const description =
-  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. The site is live at https://mortgageeval.com.";
+  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. Official scoring is grading-v2 (Grok 4.7 plus Claude Haiku 5.5). Claude Opus 5.5 scores 78.6%. The site is live at https://mortgageeval.com.";
 
 export const metadata: Metadata = {
   title: "MortgageEval · Shaun Barry",
@@ -84,8 +84,9 @@ export default function MortgageEvalSitePage() {
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2 text-pretty">
                 A public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark.
-                Answers are checked against a licensed loan officer&apos;s answer key. The site is built, in a Prussian
-                Night and Coral design, and is live at MortgageEval.com.
+                Official scoring is grading-v2: Grok 4.7 as the primary judge and Claude Haiku 5.5 as an independent second
+                judge. The first official result is Claude Opus 5.5 at 78.6%. Answers are checked against a licensed loan
+                officer&apos;s answer key. The site is built, in a Prussian Night and Coral design, and is live at MortgageEval.com.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <MortgageEvalLaunchCta />
@@ -117,6 +118,16 @@ export default function MortgageEvalSitePage() {
                 the score matter most.
               </p>
               <p>
+                Official scoring, published November 30, 2026, is grading-v2. Grok 4.7 grades first; Claude Haiku 5.5 grades
+                independently. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss,
+                an unneeded refusal, or a missed unsafe-request behavior is an automatic fail. Judge disagreements are flagged
+                for review. Claude Opus 5.5 is the first official result: 78.6% overall (784 of 997), 78.8% held-out, and
+                80.5% on the public sample. Under the earlier Grok-only judge the same answers scored 87.1%. That earlier
+                judge passed 84 answers it had flagged with material errors; grading-v2 fails 49 of them. The two judges
+                disagreed on 13.3% of answers. Other models&apos; earlier scores stay on the site in a pre-v2 archive and
+                are being re-scored; they are not ranked against Opus.
+              </p>
+              <p>
                 When the test is done, the score breakdown is available immediately, and the PDF results can be
                 downloaded without creating an account. This is an educational portfolio project, not a certification
                 or legal advice.
@@ -131,7 +142,7 @@ export default function MortgageEvalSitePage() {
             <ul className="lg:col-span-8 grid gap-3 sm:grid-cols-2">
               {[
                 ["Test-first homepage", "The first thing you see is the question and a place to paste an answer."],
-                ["12 models being tested", "A public leaderboard. Not every model has a published score yet."],
+                ["Official grading-v2 leaderboard", "Claude Opus 5.5 is at 78.6%. Other models keep pre-v2 scores in a labeled archive until they are re-scored."],
                 ["Category weight toggle", "Visitors can change how much each scoring category counts."],
                 ["No-gate PDF results", "Download a results PDF without signing up."],
                 ["Licensed answer key", "Answers are checked against a licensed loan officer's answer key."],

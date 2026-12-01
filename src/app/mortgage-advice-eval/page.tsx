@@ -330,7 +330,7 @@ export default function MortgageEvalPage() {
           {/* Status & next */}
           <section className="mt-16 grid gap-6 border-t border-line pt-12 md:grid-cols-3">
             {[
-              ["Built", "Dataset + JSON Schema, validator, HealthBench-style scorer, grader prompt, LO-reviewed references, hand-graded gold set, and a first model run (provisional, LLM-judged)."],
+              ["Built", "Dataset + JSON Schema, validator, HealthBench-style scorer, grader prompt, LO-reviewed references, and a hand-graded gold set. Official scoring of the larger private benchmark is now grading-v2 on MortgageEval.com (Claude Opus 5.5 at 78.6%); earlier single-judge scores are archived as historical."],
               ["Next", "Shaun's review of the judge labels, runs of additional models, and a side-by-side comparison here."],
               ["Limits", "The published eval is still 78 items — a smoke test. A larger private question bank is used for vendor testing; its counts and scores are not published. US-federal, English-only, mostly single-turn. One expert reviewer so far; state law varies."],
             ].map(([t, d]) => (
