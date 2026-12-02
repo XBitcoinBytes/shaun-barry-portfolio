@@ -5,6 +5,7 @@ import type { Certification, CertificationGroup } from "@/content/profile";
 
 /** Shown by default, in this order. Matched by name + issuer; data stays in profile.ts. */
 const FEATURED: { name: string; issuer: string }[] = [
+  { name: "AI for Brainstorming and Planning (Course 2 of the Google AI Professional Certificate, in progress)", issuer: "Google" },
   { name: "AI Fundamentals (Course 1 of the Google AI Professional Certificate, in progress)", issuer: "Google" },
   { name: "Getting Started with Generative AI", issuer: "IBM SkillsBuild" },
   { name: "Scope AI Solutions", issuer: "OpenAI Academy" },
