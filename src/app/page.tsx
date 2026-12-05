@@ -449,16 +449,16 @@ export default function Home() {
                       Vendor testing · private question bank
                     </p>
                     <p className="mt-4 leading-relaxed text-ink-2">
-                      Alongside the open-source 78-question mortgage benchmark, a larger private question bank is used
+                      Alongside the open-source 78-question mortgage benchmark, a held-out private bank of 922 additional questions is used
                       for vendor testing. It was built, tested, and supervised by a licensed loan officer with over 25
                       years of mortgage experience, and it covers Loan Estimate and Closing Disclosure literacy, fees,
                       escrow, down payments, wire and application fraud, fair lending, and more. The private bank stays
-                      unpublished. Counts and scores from it are not listed here.
+                      unpublished. Scores and question text from it are not listed here.
                     </p>
                     <div className="mt-5 rounded-2xl border border-line bg-paper/60 p-4 text-sm leading-relaxed text-ink-2">
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Method and limits</p>
                       <ul className="mt-2 list-disc space-y-1 pl-4">
-                        <li>The open-source 78-question mortgage benchmark is public. The larger private question bank is used for vendor testing and stays unpublished.</li>
+                        <li>The open-source 78-question mortgage benchmark is public. The held-out private bank of 922 additional questions is used for vendor testing and stays unpublished.</li>
                         <li>Vendor-testing runs are supervised by a licensed loan officer. Details of those runs are available on request, not published here.</li>
                         <li>The private bank stays private; the repository is available on request.</li>
                       </ul>
@@ -476,7 +476,7 @@ export default function Home() {
                   <ul className="mt-8 grid grid-cols-2 gap-3 lg:mt-0">
                     {[
                       ["Public", "open-source 78-question mortgage benchmark"],
-                      ["Private bank", "used for vendor testing; counts and scores are not published"],
+                      ["922", "held-out private questions for vendor testing"],
                     ].map(([n, d]) => (
                       <li key={d} className="rounded-2xl border border-line/80 bg-paper/60 p-4">
                         <p className="font-serif text-2xl leading-none sm:text-3xl">{n}</p>
