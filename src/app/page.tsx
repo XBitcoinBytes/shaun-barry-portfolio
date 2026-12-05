@@ -85,7 +85,16 @@ export default function Home() {
                 >
                   Loan Estimate Check
                 </a>
-                , a mortgage borrower-advice eval, and a bilingual compliance glossary. I&apos;m currently licensed in
+                , and a{" "}
+                <a
+                  href="https://mortgagecomplianceglossary.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  bilingual compliance glossary
+                </a>
+                . I&apos;m currently licensed in
                 36 states plus DC (NMLS #30170).
               </p>
               <p
