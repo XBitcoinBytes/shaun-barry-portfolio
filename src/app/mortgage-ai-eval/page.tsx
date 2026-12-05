@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 
 const description =
-  "How safely do AI assistants answer the questions real borrowers ask? The open-source 78-question mortgage benchmark is public. A held-out private bank of 922 additional questions is used for vendor testing.";
+  "How safely do AI assistants answer the questions real borrowers ask? The open-source 78-question mortgage benchmark is public. A larger private question bank (921 questions) is used for vendor testing.";
 
 export const metadata: Metadata = {
   title: "Mortgage AI Eval · Shaun Barry",
@@ -73,7 +73,7 @@ export default function MortgageAiEvalPage() {
             <h1 className="mt-4 font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">Mortgage AI Eval</h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-2">
               How safely do AI assistants answer the questions real borrowers ask? The open-source 78-question mortgage
-              benchmark is public. A held-out private bank of 922 additional questions, built by a licensed loan officer (NMLS 30170) from primary
+              benchmark is public. A larger private question bank (921 questions), built by a licensed loan officer (NMLS 30170) from primary
               regulatory sources, is used for vendor testing.
             </p>
           </header>
@@ -87,7 +87,7 @@ export default function MortgageAiEvalPage() {
             <Kicker>The banks</Kicker>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <Stat n="Open-source" label="78-question mortgage benchmark, public under CC BY 4.0" />
-              <Stat n="922" label="held-out private questions for vendor testing, alongside the open-source 78-question benchmark" />
+              <Stat n="921" label="larger private question bank used for vendor testing, alongside the open-source 78-question benchmark" />
               <Stat n="Supervised" label="built, tested, and supervised by a licensed loan officer with 25+ years in mortgage" />
             </div>
             <p className="mt-5 max-w-3xl leading-relaxed text-ink-2">
@@ -122,7 +122,7 @@ export default function MortgageAiEvalPage() {
           <section className="mt-14 border-t border-line pt-12">
             <Kicker>Sample questions</Kicker>
             <p className="mt-4 max-w-3xl text-sm text-muted">
-              These three come from the open-source 78-question mortgage benchmark, which is already public under a CC BY 4.0 license. A held-out private bank of 922 additional questions is used for vendor testing.
+              These three come from the open-source 78-question mortgage benchmark, which is already public under a CC BY 4.0 license. A larger private question bank (921 questions) is used for vendor testing.
             </p>
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
               {samples.map((s) => (
@@ -142,7 +142,7 @@ export default function MortgageAiEvalPage() {
           <section className="mt-14 rounded-3xl border border-line bg-white p-7 sm:p-9">
             <Kicker>Access</Kicker>
             <p className="mt-4 max-w-3xl leading-relaxed text-ink-2">
-              The open-source 78-question mortgage benchmark is public. A held-out private bank of 922 additional questions is used for
+              The open-source 78-question mortgage benchmark is public. A larger private question bank (921 questions) is used for
               vendor testing and stays unpublished. The repository and a walkthrough of that private bank are available
               on request. Use the{" "}
               <Link href="/#contact" className="underline underline-offset-2">contact section</Link>. The public eval is on its own page:{" "}
