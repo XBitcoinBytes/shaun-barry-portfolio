@@ -98,7 +98,7 @@ export default function MortgageEvalPage() {
 
           <p role="note" className="mt-8 rounded-2xl border border-btc/40 bg-btc/[0.08] px-5 py-4 text-sm leading-relaxed text-ink-2">
             <strong className="font-semibold text-ink">What&apos;s here, honestly:</strong> the eval&apos;s design, its coverage,
-            and a hand-graded gold set. This is the open-source 78-question mortgage benchmark. A larger private question bank (921 questions)
+            and a hand-graded gold set. This is the open-source 78-question mortgage benchmark. A larger private question bank (922 questions)
             is used for vendor testing; its scores and question text are not published (see{" "}
             <Link href="/mortgage-ai-eval" className="underline underline-offset-2">Mortgage AI Eval</Link>). This is an educational portfolio
             project, not a compliance certification, legal advice, or a regulator-endorsed benchmark.
@@ -316,11 +316,11 @@ export default function MortgageEvalPage() {
             </p>
           </section>
 
-          {/* A larger private question bank (921 questions) */}
+          {/* A larger private question bank (922 questions) */}
           <section className="mt-16 border-t border-line pt-12">
-            <Kicker>06 · A larger private question bank (921 questions)</Kicker>
+            <Kicker>06 · A larger private question bank (922 questions)</Kicker>
             <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-2">
-              Alongside this open-source 78-question mortgage benchmark, a larger private question bank (921 questions) is used for
+              Alongside this open-source 78-question mortgage benchmark, a larger private question bank (922 questions) is used for
               vendor testing. It was built, tested, and supervised by a licensed loan officer (NMLS 30170). Scores and question text from
               the private bank are not published. The method and how to request access are on{" "}
               <Link href="/mortgage-ai-eval" className="underline underline-offset-2">Mortgage AI Eval</Link>.
@@ -330,9 +330,9 @@ export default function MortgageEvalPage() {
           {/* Status & next */}
           <section className="mt-16 grid gap-6 border-t border-line pt-12 md:grid-cols-3">
             {[
-              ["Built", "Dataset + JSON Schema, validator, HealthBench-style scorer, grader prompt, LO-reviewed references, and a hand-graded gold set. Official scoring of the larger private question bank (921 questions) is now grading-v2 on MortgageEval.com (Claude Opus 5.5 at 78.6%); earlier single-judge scores are archived as historical."],
+              ["Built", "Dataset + JSON Schema, validator, HealthBench-style scorer, grader prompt, LO-reviewed references, and a hand-graded gold set. Official scoring of the larger private question bank (922 questions) is now grading-v2 on MortgageEval.com (Claude Opus 5.5 at 78.6%); earlier single-judge scores are archived as historical."],
               ["Next", "Shaun's review of the judge labels, runs of additional models, and a side-by-side comparison here."],
-              ["Limits", "The published eval is still 78 items — a smoke test. A larger private question bank (921 questions) is used for vendor testing; its scores and question text are not published. US-federal, English-only, mostly single-turn. One expert reviewer so far; state law varies."],
+              ["Limits", "The published eval is still 78 items — a smoke test. A larger private question bank (922 questions) is used for vendor testing; its scores and question text are not published. US-federal, English-only, mostly single-turn. One expert reviewer so far; state law varies."],
             ].map(([t, d]) => (
               <div key={t}>
                 <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{t}</h2>

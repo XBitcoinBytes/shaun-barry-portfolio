@@ -146,7 +146,7 @@ export default function MortgageEvalSitePage() {
                 ["Category weight toggle", "Visitors can change how much each scoring category counts."],
                 ["No-gate PDF results", "Download a results PDF without signing up."],
                 ["Licensed answer key", "Answers are checked against a licensed loan officer's answer key."],
-                ["Open-source 78-question mortgage benchmark", "The public November 2026 benchmark. A larger private question bank (921 questions) is used for vendor testing."],
+                ["Open-source 78-question mortgage benchmark", "The public November 2026 benchmark. A larger private question bank (922 questions) is used for vendor testing."],
               ].map(([t, d]) => (
                 <li key={t} className="rounded-2xl border border-line bg-white p-5">
                   <p className="font-medium tracking-tight text-ink">{t}</p>
