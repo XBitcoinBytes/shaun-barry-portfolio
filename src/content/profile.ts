@@ -134,6 +134,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     title: "AI certifications",
     items: [
+      { name: "AI for App Building (Course 7 of the Google AI Professional Certificate, in progress)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/USY135HCF6LJ" },
       { name: "AI for Data Analysis (Course 6 of the Google AI Professional Certificate, in progress)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/5LS7OW9WQJEM" },
       { name: "AI for Content Creation (Course 5 of the Google AI Professional Certificate, in progress)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/4225XPEFQBY4" },
       { name: "AI for Writing and Communicating (Course 4 of the Google AI Professional Certificate, in progress)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/GR8Q58ILZX7Y" },
