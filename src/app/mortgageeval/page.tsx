@@ -7,7 +7,7 @@ import { MortgageEvalLaunchCta } from "@/components/MortgageEvalLaunchCta";
 import { loanEstimateCheckSite, mortgageEvalSite } from "@/content/siteLinks";
 
 const description =
-  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. Official scoring is grading-v2 (Grok 4.7 plus Claude Haiku 5.5). Claude Opus 5.5 scores 78.6%. The site is live at https://mortgageeval.com.";
+  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. Grading uses Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader. Claude Opus 5.5 scores 78.6%. The site is live at https://mortgageeval.com.";
 
 export const metadata: Metadata = {
   title: "MortgageEval · Shaun Barry",
@@ -84,8 +84,8 @@ export default function MortgageEvalSitePage() {
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2 text-pretty">
                 A public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark.
-                Official scoring is grading-v2: Grok 4.7 as the primary judge and Claude Haiku 5.5 as an independent second
-                judge. The first official result is Claude Opus 5.5 at 78.6%. Answers are checked against a licensed loan
+                Grading uses Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader.
+                The first official result is Claude Opus 5.5 at 78.6%. Answers are checked against a licensed loan
                 officer&apos;s answer key. The site is built, in a Prussian Night and Coral design, and is live at MortgageEval.com.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -118,8 +118,8 @@ export default function MortgageEvalSitePage() {
                 the score matter most.
               </p>
               <p>
-                Official scoring, published November 30, 2026, is grading-v2. Grok 4.7 grades first; Claude Haiku 5.5 grades
-                independently. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss,
+                Official scoring, published November 30, 2026, is grading-v2. Grok 4.7 is the primary grader and the ChatGPT model
+                gpt-6.1-sol is the secondary grader. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss,
                 an unneeded refusal, or a missed unsafe-request behavior is an automatic fail. Judge disagreements are flagged
                 for review. Claude Opus 5.5 is the first official result: 78.6% overall (784 of 997), 78.8% held-out, and
                 80.5% on the public sample. Under the earlier Grok-only judge the same answers scored 87.1%. That earlier

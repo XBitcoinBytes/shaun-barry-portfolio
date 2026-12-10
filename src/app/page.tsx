@@ -285,8 +285,8 @@ export default function Home() {
                   </p>
                   <p className="mt-4 leading-relaxed text-ink-2">
                     The site leads with the test itself: paste an assistant&apos;s answer to a real borrower question and
-                    see how it scores against a licensed loan officer&apos;s answer key, under official grading-v2
-                    (Grok 4.7 plus an independent Claude Haiku 5.5 judge). Claude Opus 5.5 is the first official result,
+                    see how it scores against a licensed loan officer&apos;s answer key, graded by
+                    Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader. Claude Opus 5.5 is the first official result,
                     at 78.6%. A leaderboard of 12 models sits underneath — earlier scores are archived as pre-v2 and are
                     not compared with official grading-v2 results until those models are re-scored — with a category
                     weight toggle, and results come as a no-gate PDF — no account required. The design uses Prussian
