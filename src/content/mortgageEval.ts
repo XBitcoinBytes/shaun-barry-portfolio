@@ -1,4 +1,4 @@
-// Generated from github.com/XBitcoinBytes/mortgage-borrower-advice-eval v1.1 (items/v1.1.jsonl, gold/gold_v1.1.jsonl).
+// Generated from github.com/XBitcoinBytes/mortgageeval-open-questions v1.1 (items/v1.1.jsonl).
 // Regenerate from the eval repo rather than editing by hand.
 export const evalData = {
  "counts": {

@@ -427,7 +427,7 @@ export default function Home() {
                         <span aria-hidden className="transition-transform group-hover/cta:translate-x-0.5">→</span>
                       </Link>
                       <a
-                        href="https://github.com/XBitcoinBytes/mortgage-borrower-advice-eval"
+                        href="https://github.com/XBitcoinBytes/mortgageeval-open-questions"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-medium transition-colors hover:border-ink/40"

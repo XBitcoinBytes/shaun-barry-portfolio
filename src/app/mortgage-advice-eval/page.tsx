@@ -5,9 +5,9 @@ import { Nav } from "@/components/Nav";
 import { Arrow } from "@/components/ui";
 import { evalData } from "@/content/mortgageEval";
 
-const REPO = "https://github.com/XBitcoinBytes/mortgage-borrower-advice-eval";
-const RELEASE = `${REPO}/releases/tag/v1.1`;
-const GOLD = `${REPO}/blob/main/gold/GOLD_v1.1.md`;
+const REPO = "https://github.com/XBitcoinBytes/mortgageeval-open-questions";
+const RELEASE = REPO;
+const GOLD = REPO;
 
 const description =
   "An open, loan-officer-reviewed eval that checks whether AI assistants give mortgage borrowers safe, useful answers: Loan Estimate and TRID literacy, closing wire fraud, application fraud, fair lending, and over-refusal.";
@@ -346,7 +346,7 @@ export default function MortgageEvalPage() {
               ← Back to projects
             </Link>
             <a href={REPO} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent">
-              github.com/XBitcoinBytes/mortgage-borrower-advice-eval <Arrow />
+              github.com/XBitcoinBytes/mortgageeval-open-questions <Arrow />
             </a>
           </div>
         </div>

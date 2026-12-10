@@ -26,7 +26,7 @@ function Stat({ n, label }: { n: ReactNode; label: string }) {
   );
 }
 
-// Drawn only from the 78 v0 items already public at github.com/XBitcoinBytes/mortgage-borrower-advice-eval
+// Drawn only from the 78 v0 items already public at github.com/XBitcoinBytes/mortgageeval-open-questions
 const samples = [
   {
     id: "MBA-008",
