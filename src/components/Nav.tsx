@@ -54,9 +54,8 @@ export function Nav() {
           className="group flex items-center gap-2.5"
           aria-label="Shaun Barry — home"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-ink font-serif text-[15px] text-paper">
-            SB
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mortgageeval-mark.svg" alt="" width={24} height={27} className="h-[27px] w-6" aria-hidden />
           <span className="text-[15px] font-medium tracking-tight">Shaun Barry</span>
         </Link>
 

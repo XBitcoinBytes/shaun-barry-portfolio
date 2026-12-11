@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f3ee;
-  --color-paper-2: #ecE9e1;
-  --color-ink: #12161c;
-  --color-ink-2: #3a414c;
-  --color-muted: #5f6672;
-  --color-line: #d9d5cb;
-  --color-accent: #0f5e4f;
-  --color-accent-2: #167a66;
-  --color-accent-soft: #dcebe5;
+  /* MortgageEval palette (from mortgageeval.com): pure white page, dark navy text and accents */
+  --color-paper: #ffffff;
+  --color-paper-2: #eef1f6;
+  --color-ink: #0f2038;
+  --color-ink-2: #2f3f58;
+  --color-muted: #556277;
+  --color-line: #d6dce6;
+  --color-accent: #12305a;
+  --color-accent-2: #1b4b8a;
+  --color-accent-soft: #e6ecf5;
   --color-btc: #e8890c;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 html {
@@ -24,8 +25,7 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-feature-settings: "ss01", "cv11";
-  text-rendering: optimizeLegibility;
+    text-rendering: optimizeLegibility;
 }
 
 ::selection {
@@ -41,7 +41,7 @@ body {
 
 /* subtle paper grain */
 .grain::before {
-  content: "";
+  content: none;
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -79,8 +79,8 @@ body {
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(22 122 102 / 0.45); }
-  50% { box-shadow: 0 0 0 6px rgb(22 122 102 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(27 75 138 / 0.45); }
+  50% { box-shadow: 0 0 0 6px rgb(27 75 138 / 0); }
 }
 .pulse-dot {
   animation: pulse-dot 2.4s ease-in-out infinite;
