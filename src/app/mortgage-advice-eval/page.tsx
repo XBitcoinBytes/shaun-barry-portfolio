@@ -6,8 +6,6 @@ import { Arrow } from "@/components/ui";
 import { evalData } from "@/content/mortgageEval";
 
 const REPO = "https://github.com/XBitcoinBytes/mortgageeval-open-questions";
-const RELEASE = REPO;
-const GOLD = REPO;
 
 const description =
   "An open, loan-officer-reviewed eval that checks whether AI assistants give mortgage borrowers safe, useful answers: Loan Estimate and TRID literacy, closing wire fraud, application fraud, fair lending, and over-refusal.";
@@ -82,9 +80,6 @@ export default function MortgageEvalPage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={REPO} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent">
                   View the repo on GitHub <Arrow />
-                </a>
-                <a href={RELEASE} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/50 px-5 py-3 text-sm font-medium transition-colors hover:border-ink/40">
-                  v1.1 release notes <Arrow />
                 </a>
               </div>
             </div>
@@ -308,11 +303,7 @@ export default function MortgageEvalPage() {
               ))}
             </div>
             <p className="mt-4 text-sm text-muted">
-              One rubric grader and one loan officer; 8 candidate items shows the method, it isn&apos;t a statistically meaningful agreement study.{" "}
-              <a href={GOLD} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-ink">
-                Full gold-set report and per-item rationales
-              </a>
-              .
+              One rubric grader and one loan officer; 8 candidate items shows the method, it isn&apos;t a statistically meaningful agreement study.
             </p>
           </section>
 
