@@ -3,12 +3,10 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { mortgageEvalSite } from "@/content/siteLinks";
 
-// STAGED, NOT LIVE: three MortgageEval case-study entries drafted Dec 14, 2026.
-// Hidden from search until Shaun approves. Not linked from the nav or the sitemap.
+// Three MortgageEval case-study entries. Published with Shaun's go, Dec 14, 2026.
 export const metadata: Metadata = {
   title: "MortgageEval case studies · Shaun Barry",
   description: "Three MortgageEval case studies: a live AI benchmark product, a 39-second product video, and a forthcoming original report.",
-  robots: { index: false, follow: false },
 };
 
 type Study = {

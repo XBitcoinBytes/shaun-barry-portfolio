@@ -7,7 +7,7 @@ import { MortgageEvalLaunchCta } from "@/components/MortgageEvalLaunchCta";
 import { loanEstimateCheckSite, mortgageEvalSite } from "@/content/siteLinks";
 
 const description =
-  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. Grading uses Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader. Claude Opus 5.5 scores 78.6%. The site is live at https://mortgageeval.com.";
+  "MortgageEval is a public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark. Grading uses Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader. GPT-6.1 Sol leads the live leaderboard at 71.3%, with Claude Opus 5.5 at 70.4%. The site is live at https://mortgageeval.com.";
 
 export const metadata: Metadata = {
   title: "MortgageEval · Shaun Barry",
@@ -85,7 +85,7 @@ export default function MortgageEvalSitePage() {
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2 text-pretty">
                 A public site where anyone can test a mortgage AI against an open-source 78-question mortgage benchmark.
                 Grading uses Grok 4.7 as the primary grader and the ChatGPT model gpt-6.1-sol as the secondary grader.
-                The first official result is Claude Opus 5.5 at 78.6%. Answers are checked against a licensed loan
+                On the live leaderboard, GPT-6.1 Sol leads at 71.3% and Claude Opus 5.5 is second at 70.4%. Answers are checked against a licensed loan
                 officer&apos;s answer key. The site is built, in a Prussian Night and Coral design, and is live at MortgageEval.com.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -113,19 +113,17 @@ export default function MortgageEvalSitePage() {
             <div className="lg:col-span-8 max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink-2">
               <p>
                 MortgageEval lets a visitor paste an AI assistant&apos;s answer to a real borrower mortgage question and
-                see how it scores. The homepage leads with that test. A leaderboard listing 12 models (one official grading-v2 score so far; the
-                others archived or pending re-scoring) sits underneath as supporting evidence, and a category weight toggle lets a visitor decide which parts of
+                see how it scores. The homepage leads with that test. A leaderboard of five ranked models (partial runs and earlier-method scores are listed separately, and
+                others are pending) sits underneath as supporting evidence, and a category weight toggle lets a visitor decide which parts of
                 the score matter most.
               </p>
               <p>
-                Official scoring, published November 30, 2026, is grading-v2. Grok 4.7 is the primary grader and the ChatGPT model
-                gpt-6.1-sol is the secondary grader. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss,
-                an unneeded refusal, or a missed unsafe-request behavior is an automatic fail. Judge disagreements are flagged
-                for review. Claude Opus 5.5 is the first official result: 78.6% overall (784 of 997), 78.8% held-out, and
-                80.5% on the public sample. Under the earlier Grok-only judge the same answers scored 87.1%. That earlier
-                judge passed 84 answers it had flagged with material errors; grading-v2 fails 49 of them. The two judges
-                disagreed on 13.3% of answers. Other models&apos; earlier scores stay on the site in a pre-v2 archive and
-                are being re-scored; they are not ranked against Opus.
+                Official scoring uses a strict two-grader rule (scoring v1.1, effective December 13, 2026). Grok 4.7 is the primary grader and the ChatGPT model
+                gpt-6.1-sol is the secondary grader, and an answer passes only if both pass it. Any disagreement counts as a fail and is flagged for
+                review. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss,
+                an unneeded refusal, or a missed unsafe-request behavior is an automatic fail. On the live leaderboard
+                (December 14, 2026), GPT-6.1 Sol leads at 71.3% and Claude Opus 5.5 follows at 70.4%, and their intervals overlap.
+                Partial runs and earlier-method scores are listed separately and are not ranked.
               </p>
               <p>
                 When the test is done, the score breakdown is available immediately, and the PDF results can be
@@ -142,7 +140,7 @@ export default function MortgageEvalSitePage() {
             <ul className="lg:col-span-8 grid gap-3 sm:grid-cols-2">
               {[
                 ["Test-first homepage", "The first thing you see is the question and a place to paste an answer."],
-                ["Official grading-v2 leaderboard", "Claude Opus 5.5 is at 78.6%. Other models keep pre-v2 scores in a labeled archive until they are re-scored."],
+                ["Strict two-grader leaderboard", "GPT-6.1 Sol leads at 71.3% and Claude Opus 5.5 is at 70.4%. Partial runs and earlier-method scores are listed separately, not ranked."],
                 ["Category weight toggle", "Visitors can change how much each scoring category counts."],
                 ["No-gate PDF results", "Download a results PDF without signing up."],
                 ["Licensed answer key", "Answers are checked against a licensed loan officer's answer key."],
