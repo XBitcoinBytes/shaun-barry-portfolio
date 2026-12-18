@@ -327,6 +327,15 @@ export default function Home() {
                       MortgageEval case studies
                       <span aria-hidden className="transition-transform group-hover/cta:translate-x-0.5">→</span>
                     </Link>
+                    <a
+                      href="https://mortgageeval.com/paper"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/cta inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-medium transition-colors hover:border-ink/40"
+                    >
+                      Read the MortgageEval paper
+                      <span aria-hidden className="transition-transform group-hover/cta:translate-x-0.5">→</span>
+                    </a>
                   </div>
                 </div>
                 <ul className="mt-8 grid grid-cols-2 gap-3 lg:mt-0">

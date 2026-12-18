@@ -182,6 +182,37 @@ export default function MortgageEvalSitePage() {
             </div>
           </section>
 
+          <section className="mt-16 grid gap-10 border-t border-line pt-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Kicker>Paper</Kicker>
+            </div>
+            <div className="lg:col-span-8 max-w-3xl">
+              <p className="text-[15px] leading-relaxed text-ink-2">
+                <span className="font-medium text-ink">MortgageEval: Methodology and Preliminary Findings</span>, by
+                Shaun Barry, licensed loan officer (NMLS 30170). A white paper on the 1,000-question benchmark, its
+                scoring rules and the preliminary results.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="https://mortgageeval.com/paper"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
+                >
+                  Read the paper (PDF) <Arrow />
+                </a>
+                <a
+                  href="https://zenodo.org/records/25400892"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/50 px-5 py-3 text-sm font-medium transition-colors hover:border-ink/40"
+                >
+                  Zenodo record (DOI 10.5281/zenodo.25400892) <Arrow />
+                </a>
+              </div>
+            </div>
+          </section>
+
           <section className="mt-16 rounded-3xl border border-line bg-white p-7 sm:p-9">
             <Kicker>Status</Kicker>
             <p className="mt-4 max-w-3xl leading-relaxed text-ink-2">
