@@ -377,7 +377,7 @@ export default function Home() {
                   <p className="mt-4 leading-relaxed text-ink-2">
                     Upload the PDF your lender sent. The check runs in your browser — the file is not uploaded to our
                     servers — and flags TRID problems with the specific rule cited, fees you can negotiate, and a
-                    printable plan covering insurance, taxes, and title. Quietly powered by the ClearEstimate engine.
+                    printable plan covering insurance, taxes, and title.
                   </p>
                   <p className="mt-4 leading-relaxed text-ink-2">
                     The engine is measured on 200 synthetic Loan Estimates and Closing Disclosures, each with an

@@ -13,7 +13,7 @@ export const mortgageEvalSite = {
   status: "Live",
 };
 
-/** Public URL for Loan Estimate Check (powered by the ClearEstimate engine). */
+/** Public URL for LoanEstimateCheck. */
 export const LOAN_ESTIMATE_CHECK_URL = "https://loanestimatecheck.com";
 
 export const loanEstimateCheckSite = {
