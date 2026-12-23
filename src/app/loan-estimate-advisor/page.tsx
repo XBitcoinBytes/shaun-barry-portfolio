@@ -115,7 +115,7 @@ export default function LoanEstimateAdvisorPage() {
                 <>
                   The full version is live as{" "}
                   <a href="https://loanestimatecheck.com" className="text-accent underline underline-offset-2">
-                    Loan Estimate Check
+                    Loan Estimate Check (LoanEstimateEval)
                   </a>
                   : upload a Loan Estimate PDF and it reads the fields in your browser, flags problems, and shows which
                   fees you can negotiate.

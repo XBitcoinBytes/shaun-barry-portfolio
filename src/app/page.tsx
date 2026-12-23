@@ -83,7 +83,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="underline underline-offset-2"
                 >
-                  Loan Estimate Check
+                  Loan Estimate Check (LoanEstimateEval)
                 </a>
                 , and a{" "}
                 <a
@@ -254,7 +254,7 @@ export default function Home() {
               index="03"
               kicker="Projects"
               title="Tools for a clearer mortgage."
-              intro="Four featured builds first: MortgageEval, a public site for testing mortgage AI, live at MortgageEval.com; Loan Estimate Check, a TRID checker live at loanestimatecheck.com; the Mortgage Borrower Advice Eval; and a bilingual compliance glossary. More builds follow below. Each starts from a real pain point I’ve seen up close."
+              intro="Four featured builds first: MortgageEval, a public site for testing mortgage AI, live at MortgageEval.com; Loan Estimate Check (LoanEstimateEval), a TRID checker live at loanestimatecheck.com and loanestimateeval.com; the Mortgage Borrower Advice Eval; and a bilingual compliance glossary. More builds follow below. Each starts from a real pain point I’ve seen up close."
             />
 
             <div className="mt-16 grid gap-6">
@@ -360,7 +360,7 @@ export default function Home() {
                     <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
                       Live
                     </span>
-                    <span className="font-mono text-[11px] text-muted">Compliance tool · loanestimatecheck.com</span>
+                    <span className="font-mono text-[11px] text-muted">Compliance tool · loanestimatecheck.com · loanestimateeval.com</span>
                   </div>
                   <h3 className="mt-6 font-serif text-4xl leading-tight tracking-tight">
                     <a
@@ -368,7 +368,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Loan Estimate Check
+                      Loan Estimate Check (LoanEstimateEval)
                     </a>
                   </h3>
                   <p className="mt-2 text-[17px] font-medium leading-snug text-ink">
@@ -406,11 +406,11 @@ export default function Home() {
                       rel="noopener noreferrer"
                       className="group/cta inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      Open Loan Estimate Check <Arrow />
+                      Open Loan Estimate Check (LoanEstimateEval) <Arrow />
                     </a>
                   </div>
                 </div>
-                <DemoVideo slug="clearestimate" seconds={31} title="Loan Estimate Check" className="mt-8 lg:mt-0" />
+                <DemoVideo slug="clearestimate" seconds={31} title="Loan Estimate Check (LoanEstimateEval)" className="mt-8 lg:mt-0" />
               </article>
 
               {/* Mortgage Borrower Advice Eval */}
