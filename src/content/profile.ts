@@ -134,7 +134,7 @@ export const certificationGroups: CertificationGroup[] = [
   {
     title: "AI certifications",
     items: [
-      { name: "Generative AI Leader Professional Certificate (Google Cloud via Verizon AI Skills for America / Coursera)", issuer: "Google Cloud", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/specialization/HAVIPKMXC75P" },
+      { name: "Generative AI Leader Professional Certificate", issuer: "Google Cloud", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/specialization/HAVIPKMXC75P" },
       { name: "Google AI Professional Certificate", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/specialization/BF4Y0XS4J2T4" },
       { name: "AI for App Deployment (Course 8 of the Google AI Professional Certificate)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/EYQFIEVJFM5W" },
       { name: "AI for App Building (Course 7 of the Google AI Professional Certificate)", issuer: "Google", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/USY135HCF6LJ" },
