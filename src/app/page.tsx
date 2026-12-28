@@ -351,6 +351,29 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                <div id="mortgageeval-sample-report" className="mt-6 flex flex-col gap-5 rounded-2xl border border-line/80 bg-paper/60 p-5 sm:p-6 lg:col-span-2 lg:mt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+                  <div className="max-w-3xl">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                      Illustrative Sample · MortgageEval LLC · 3-page PDF
+                    </p>
+                    <h4 className="mt-3 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">
+                      Sample Paid Client Evaluation Report
+                    </h4>
+                    <p className="mt-3 leading-relaxed text-ink-2">
+                      This illustrative sample from MortgageEval LLC shows executive-ready mortgage AI evaluation reporting across 12 categories, with overall results, failure patterns, and prioritized remediation for engineering and compliance. The client AI and all results are fictional and synthetic.
+                    </p>
+                  </div>
+                  <a
+                    href="/MortgageEval-Sample-Client-Report.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    type="application/pdf"
+                    className="group/cta inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent lg:self-center"
+                  >
+                    View sample report (PDF)
+                    <span aria-hidden className="transition-transform group-hover/cta:translate-x-0.5">→</span>
+                  </a>
+                </div>
               </article>
 
               {/* Loan Estimate Check — public product; id kept for existing #clearestimate links */}
