@@ -376,8 +376,8 @@ export default function Home() {
                 </div>
               </article>
 
-              {/* Loan Estimate Check — public product; id kept for existing #clearestimate links */}
-              <article id="clearestimate" className="reveal group flex flex-col rounded-3xl border border-line bg-white p-7 sm:p-9 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+              {/* LoanEstimateCheck — public product */}
+              <article id="loanestimatecheck" className="reveal group flex flex-col rounded-3xl border border-line bg-white p-7 sm:p-9 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
@@ -433,7 +433,7 @@ export default function Home() {
                     </a>
                   </div>
                 </div>
-                <DemoVideo slug="clearestimate" seconds={31} title="Loan Estimate Check (LoanEstimateEval)" className="mt-8 lg:mt-0" />
+                <DemoVideo slug="loanestimatecheck" seconds={31} title="Loan Estimate Check (LoanEstimateEval)" className="mt-8 lg:mt-0" />
               </article>
 
               {/* Mortgage Borrower Advice Eval */}
