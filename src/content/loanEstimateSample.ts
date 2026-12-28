@@ -1,5 +1,5 @@
 /**
- * Sample data for the Loan Estimate Advisor demo.
+ * Sample data for the LoanEstimateCheck demo.
  * Everything here is FICTIONAL and for education only — not a loan offer, rate quote, or advice.
  */
 
@@ -148,7 +148,7 @@ export type Hotspot = {
   why: string;
   ask: string;
   flag: Flag;
-  /** optional extra tip shown in the advisor panel */
+  /** optional extra tip shown in the explanation panel */
   tip?: string;
 };
 

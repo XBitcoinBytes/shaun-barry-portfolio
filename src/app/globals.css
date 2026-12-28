@@ -100,7 +100,7 @@ body {
   .animate-\[fadeIn_\.35s_ease\] { animation: none; }
 }
 
-/* first-line nudge on the Loan Estimate Advisor */
+/* first-line nudge on the LoanEstimateCheck demo */
 @keyframes hint-ring {
   0%, 100% { box-shadow: 0 0 0 3px rgb(232 137 12 / 0.25); }
   50% { box-shadow: 0 0 0 9px rgb(232 137 12 / 0); }
@@ -112,7 +112,7 @@ body {
   .hint-ring { animation: none; }
 }
 
-/* Loan Estimate Advisor: toast anchored just above the phone peek/full sheet (--sheet-h is measured in JS) */
+/* LoanEstimateCheck: toast anchored just above the phone peek/full sheet (--sheet-h is measured in JS) */
 .le-toast {
   /* --toast-lift: extra px so the toast clears the first checklist row it would otherwise cover */
   bottom: calc(var(--sheet-h, 0px) + 12px + env(safe-area-inset-bottom, 0px) + var(--toast-lift, 0px));
@@ -130,31 +130,31 @@ body {
   .le-toast-pill { animation: none; }
 }
 @media (min-width: 1024px) {
-  /* desktop: bottom-centre, well clear of the sticky advisor title at the top of the column */
+  /* desktop: bottom-centre, well clear of the sticky explanation title at the top of the column */
   .le-toast { bottom: 1.5rem; }
 }
 
-/* Loan Estimate Advisor: short desktop viewports (under ~700px tall). The advisor card keeps its readable height,
+/* LoanEstimateCheck: short desktop viewports (under ~700px tall). The explanation card keeps its readable height,
    the checklist takes its natural height (list capped at 30vh) and the sticky column scrolls to reach it. */
 @media (min-width: 1024px) and (max-height: 700px) {
   .le-checklist-wrap { flex-shrink: 0; }
   .le-checklist-list { max-height: 30vh; }
 }
 
-/* Loan Estimate Advisor: "What it means" More toggle only exists on short desktop viewports */
+/* LoanEstimateCheck: "What it means" More toggle only exists on short desktop viewports */
 .le-what-more { display: none; }
 
-/* Loan Estimate Advisor: short desktop (≈500–720px tall). With the checklist open the advisor card takes the whole
+/* LoanEstimateCheck: short desktop (≈500–720px tall). With the checklist open The explanation card takes the whole
    sticky column (checklist is a column-scroll away), the header/footer chrome tightens, and "What it means" clamps to
    two lines with a More toggle so "Why it matters" is visible without digging through an inner scroll. */
 @media (min-width: 1024px) and (max-height: 720px) {
-  .le-adv-card { max-height: calc(100dvh - 6rem); }
-  .le-adv-head { padding-top: 0.875rem; }
-  .le-adv-section { display: none; }
-  .le-adv-title { font-size: 1.375rem; margin-top: 0.375rem; }
-  .le-adv-chip { margin-top: 0.375rem; }
-  .le-adv-foot { padding-top: 0.5rem; padding-bottom: 0.75rem; }
-  .le-adv-jump { margin-top: 0.25rem; }
+  .le-check-card { max-height: calc(100dvh - 6rem); }
+  .le-check-head { padding-top: 0.875rem; }
+  .le-check-section { display: none; }
+  .le-check-title { font-size: 1.375rem; margin-top: 0.375rem; }
+  .le-check-chip { margin-top: 0.375rem; }
+  .le-check-foot { padding-top: 0.5rem; padding-bottom: 0.75rem; }
+  .le-check-jump { margin-top: 0.25rem; }
   .le-what:not([data-expanded]) {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -166,35 +166,35 @@ body {
 
 .le-jump-short { display: none; }
 
-/* Loan Estimate Advisor: very short desktop (≤600px tall, e.g. 1265×500). Everything the reader needs —
+/* LoanEstimateCheck: very short desktop (≤600px tall, e.g. 1265×500). Everything the reader needs —
    title, "Why it matters" and "Ask your lender" — fits in the card without its inner scrollbar:
    the column hugs the nav, the status row and section label go, "What it means" starts collapsed (More to open),
    copy is set a little tighter, and the stepper is one row (Prev · next unexplored · Next). */
 @media (min-width: 1024px) and (max-height: 600px) {
-  .le-adv-col { top: 4.5rem; max-height: calc(100dvh - 4.5rem); padding-bottom: 0.5rem; }
-  .le-adv-card { max-height: calc(100dvh - 5rem); }
-  .le-adv-head { padding-top: 0.75rem; }
-  .le-adv-status { display: none; }
-  .le-adv-title { margin-top: 0; }
-  .le-adv-dl { margin-top: 0.625rem; row-gap: 0; }
-  .le-adv-dl > * { margin-block-end: 0; }
-  .le-adv-dl > * + * { margin-top: 0.625rem; }
-  .le-adv-dl dd { line-height: 1.45; }
+  .le-check-col { top: 4.5rem; max-height: calc(100dvh - 4.5rem); padding-bottom: 0.5rem; }
+  .le-check-card { max-height: calc(100dvh - 5rem); }
+  .le-check-head { padding-top: 0.75rem; }
+  .le-check-status { display: none; }
+  .le-check-title { margin-top: 0; }
+  .le-check-dl { margin-top: 0.625rem; row-gap: 0; }
+  .le-check-dl > * { margin-block-end: 0; }
+  .le-check-dl > * + * { margin-top: 0.625rem; }
+  .le-check-dl dd { line-height: 1.45; }
   /* one-line preview of What it means; More (in the label row) opens the rest */
   .le-what:not([data-expanded]) { -webkit-line-clamp: 1; }
   .le-ask { margin-top: 0.75rem; padding: 0.625rem 0.875rem; }
   .le-ask p:nth-child(2) { line-height: 1.45; margin-top: 0.25rem; }
   .le-ask-added { display: none; }
-  .le-adv-foot { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; padding-bottom: 0.625rem; }
-  .le-adv-nav { display: contents; }
-  .le-adv-keys { display: none !important; }
-  .le-adv-prev { order: 0; padding-top: 0.375rem; padding-bottom: 0.375rem; }
-  .le-adv-jump { order: 1; flex: 1; margin-top: 0; }
-  .le-adv-next { order: 2; margin-left: auto; padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .le-check-foot { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; padding-bottom: 0.625rem; }
+  .le-check-nav { display: contents; }
+  .le-check-keys { display: none !important; }
+  .le-check-prev { order: 0; padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .le-check-jump { order: 1; flex: 1; margin-top: 0; }
+  .le-check-next { order: 2; margin-left: auto; padding-top: 0.375rem; padding-bottom: 0.375rem; }
   .le-jump-long { display: none; }
   .le-jump-short { display: inline; }
   /* once every line is explored, the celebration box drops below the current line's Why / Ask */
-  [data-advisor-body] { display: flex; flex-direction: column; }
+  [data-explanation-body] { display: flex; flex-direction: column; }
   .le-complete { order: 2; margin-top: 0.75rem; padding: 0.75rem; }
 }
 
@@ -222,32 +222,32 @@ body {
 @media (min-width: 1024px) and (max-height: 600px) {
   .le-tip { display: none; }
   .le-tip-inline { display: flex; }
-  [data-advisor-body] { padding-bottom: 0.5rem; }
+  [data-explanation-body] { padding-bottom: 0.5rem; }
   .le-ask { margin-top: 0.5rem; }
-  .le-adv-dl > * + * { margin-top: 0.5rem; }
+  .le-check-dl > * + * { margin-top: 0.5rem; }
 }
 
-/* desktop advisor body: soft fade at the bottom only when there is more to read below */
+/* desktop explanation body: soft fade at the bottom only when there is more to read below */
 @media (min-width: 1024px) {
-  [data-advisor-body][data-more] {
+  [data-explanation-body][data-more] {
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
     mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   }
 }
 /* short desktop: no thin inner scrollbar — the body still scrolls (wheel / keys / touch), the fade signals more */
 @media (min-width: 1024px) and (max-height: 720px) {
-  [data-advisor-body] { scrollbar-width: none; }
-  [data-advisor-body]::-webkit-scrollbar { display: none; }
+  [data-explanation-body] { scrollbar-width: none; }
+  [data-explanation-body]::-webkit-scrollbar { display: none; }
 }
 
 /* short desktop: the sticky right column scrolls (to reach the checklist) without showing a thin scrollbar */
 @media (min-width: 1024px) and (max-height: 720px) {
-  .le-adv-col { scrollbar-width: none; }
-  .le-adv-col::-webkit-scrollbar { display: none; }
+  .le-check-col { scrollbar-width: none; }
+  .le-check-col::-webkit-scrollbar { display: none; }
 }
 
-/* phone / tablet: the fixed advisor sheet's room is reserved once, at the very end of the page (its real height + 12px,
-   set by the advisor as --le-sheet-room), instead of as a spacer between the checklist and the next section */
+/* phone / tablet: the fixed explanation sheet's room is reserved once, at the very end of the page (its real height + 12px,
+   set by LoanEstimateCheck as --le-sheet-room), instead of as a spacer between the checklist and the next section */
 @media (max-width: 1023px) {
   body { padding-bottom: var(--le-sheet-room, 0px); }
 }

@@ -47,7 +47,7 @@ const firstSentence = (t: string) => {
 };
 
 const questionsText = (qs: Question[]) =>
-  ["Questions for my lender (from the Loan Estimate Advisor demo):", ...qs.map((q, i) => `${i + 1}. ${q.text}`)].join("\n");
+  ["Questions for my lender (from the LoanEstimateCheck demo):", ...qs.map((q, i) => `${i + 1}. ${q.text}`)].join("\n");
 
 const flagMeta: Record<Flag, { label: string; chip: string; dot: string }> = {
   ask: { label: "Worth a question", chip: "bg-btc/20 text-[#ffd49a]", dot: "bg-btc" },
@@ -65,7 +65,7 @@ const prefersReducedMotion = () =>
    Main
    ===================================================================== */
 
-export function LoanEstimateAdvisor() {
+export function LoanEstimateCheck() {
   const [started, setStarted] = useState(false);
   const [mode, setMode] = useState<Mode>("explore");
   const [page, setPage] = useState<1 | 2 | 3>(1);
@@ -88,7 +88,7 @@ export function LoanEstimateAdvisor() {
   const [sheetContentH, setSheetContentH] = useState(0);
   const [questionsOpen, setQuestionsOpen] = useState(false);
   const [demoInView, setDemoInView] = useState(false);
-  const advisorRef = useRef<HTMLDivElement>(null);
+  const explanationRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetContentRef = useRef<HTMLDivElement>(null);
@@ -109,8 +109,8 @@ export function LoanEstimateAdvisor() {
     setQuestions((qs) => (qs.some((q) => q.key === key) ? qs : [...qs, { key, text, source, done: false }]));
   }, []);
 
-  /** Make sure the advisor is visible after a selection changes. */
-  const revealAdvisor = useCallback(() => {
+  /** Make sure LoanEstimateCheck is visible after a selection changes. */
+  const revealExplanation = useCallback(() => {
     if (typeof window === "undefined") return;
     if (isNarrow()) {
       // bottom sheet on phones / tablets: open as a peek, keep "full" if the reader expanded it
@@ -120,12 +120,12 @@ export function LoanEstimateAdvisor() {
     }
     requestAnimationFrame(() => {
       // new line → show its title/badge at the top of the sticky column (on short viewports the column itself can
-      // scroll to reach the checklist; bring it back to the advisor)
+      // scroll to reach the checklist; bring it back to LoanEstimateCheck)
       stickyRef.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      advisorRef.current
-        ?.querySelector<HTMLElement>("[data-advisor-body]")
+      explanationRef.current
+        ?.querySelector<HTMLElement>("[data-explanation-body]")
         ?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      const el = advisorRef.current;
+      const el = explanationRef.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const offscreen = r.top < 64 || r.top > window.innerHeight - 160;
@@ -145,9 +145,9 @@ export function LoanEstimateAdvisor() {
       setVisited((v) => (v.includes(id) ? v : [...v, id]));
       addQuestion(id, h.ask, h.label);
       scrollTarget.current = id;
-      revealAdvisor();
+      revealExplanation();
     },
-    [addQuestion, revealAdvisor],
+    [addQuestion, revealExplanation],
   );
 
   const start = (m: Mode) => {
@@ -293,7 +293,7 @@ export function LoanEstimateAdvisor() {
   // phone: the toast stays tied to the Copy / Share bar. It sits centred in the gap between those buttons and
   // checklist row 1 (a compact pill on phones, so it fits that gap), else just above the checklist card, else at its
   // default spot just above the sheet. Every spot clears row 1, the buttons, the title and the fixed nav. If the
-  // checklist is scrolled away when the toast appears (e.g. Copy from the advisor), the page scrolls the bar into
+  // checklist is scrolled away when the toast appears (e.g. Copy from LoanEstimateCheck), the page scrolls the bar into
   // view first; the toast then follows the bar while the page scrolls. Desktop keeps its bottom-centre spot.
   useEffect(() => {
     if (!toast || !isNarrow()) return;
@@ -580,19 +580,19 @@ export function LoanEstimateAdvisor() {
               )}
             </div>
 
-            {/* right: advisor + questions. Desktop: one sticky flex column capped to the viewport. The advisor card is
+            {/* right: explanations + questions. Desktop: one sticky flex column capped to the viewport. The explanation card is
                 pinned (its title and Prev/Next never scroll away); the checklist takes the leftover space. */}
             <div className="min-w-0 lg:col-span-5">
               <div
                 ref={stickyRef}
-                className="le-adv-col space-y-4 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-5rem)] lg:flex-col lg:gap-4 lg:space-y-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-4 [scrollbar-width:thin]"
+                className="le-check-col space-y-4 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-5rem)] lg:flex-col lg:gap-4 lg:space-y-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-4 [scrollbar-width:thin]"
               >
                 <div
-                  ref={advisorRef}
+                  ref={explanationRef}
                   className={`scroll-mt-20 lg:flex lg:min-h-0 lg:shrink-0 lg:flex-col ${mode === "explore" ? "hidden" : ""}`}
                 >
                   {mode === "explore" ? (
-                    <AdvisorPanel
+                    <ExplanationPanel
                       {...panelProps}
                       headingRef={headingRef}
                       compact={questionsOpen}
@@ -606,7 +606,7 @@ export function LoanEstimateAdvisor() {
                       }
                     />
                   ) : (
-                    <CompareAdvisor />
+                    <CompareExplanation />
                   )}
                 </div>
                 <div className="le-checklist-wrap lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
@@ -646,7 +646,7 @@ export function LoanEstimateAdvisor() {
       ) : null}
 
       {/* toast: a persistent live region. Phone: anchored 12px above the peek/full sheet (--sheet-h is measured by a
-          ResizeObserver, safe area added on top). Desktop: bottom-centre, clear of the sticky advisor title. */}
+          ResizeObserver, safe area added on top). Desktop: bottom-centre, clear of the sticky explanation title. */}
       <div
         role="status"
         aria-live="polite"
@@ -1178,7 +1178,7 @@ function Items({ items }: { items: [string, number][] }) {
 }
 
 /* =====================================================================
-   Advisor panel
+   Explanation panel
    ===================================================================== */
 
 function hotspotValue(id: string, o: Offer): string | null {
@@ -1254,7 +1254,7 @@ function JumpButton({ remaining, onJump, dark = true }: { remaining: number; onJ
   );
 }
 
-function AdvisorPanel({
+function ExplanationPanel({
   hotspot,
   offer,
   step,
@@ -1337,20 +1337,20 @@ function AdvisorPanel({
 
   return (
     <section
-      aria-label="Advisor explanation"
+      aria-label="LoanEstimateCheck explanation"
       className={`relative flex flex-col overflow-hidden bg-ink text-paper ${
-        sheet ? "pb-5 pt-1" : `min-h-0 rounded-3xl shadow-2xl ${maxH} le-adv-card`
+        sheet ? "pb-5 pt-1" : `min-h-0 rounded-3xl shadow-2xl ${maxH} le-check-card`
       }`}
     >
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-accent-2/25 blur-3xl" />
 
       {/* pinned header: status + title + value (desktop card only) */}
       {sheet ? null : (
-        <div data-advisor-header className={`le-adv-head relative z-10 shrink-0 bg-ink ${padX} ${compact ? "pt-5" : "pt-6 sm:pt-7"}`} aria-live="polite">
-          <div className="le-adv-status flex items-center justify-between gap-3">
+        <div data-explanation-header className={`le-check-head relative z-10 shrink-0 bg-ink ${padX} ${compact ? "pt-5" : "pt-6 sm:pt-7"}`} aria-live="polite">
+          <div className="le-check-status flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="pulse-dot size-2 rounded-full bg-accent-2" aria-hidden />
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">Advisor · plain English</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">LoanEstimateCheck · plain English</p>
             </div>
             {hotspot ? (
               <p className="font-mono text-[10px] tabular-nums text-paper/50">
@@ -1360,18 +1360,18 @@ function AdvisorPanel({
           </div>
           {hotspot ? (
             <div key={hotspot.id} className="animate-[fadeIn_.35s_ease] pb-3">
-              <p className={`le-adv-section ${compact ? "mt-3" : "mt-5"} font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50`}>{hotspot.section}</p>
+              <p className={`le-check-section ${compact ? "mt-3" : "mt-5"} font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50`}>{hotspot.section}</p>
               <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2
                   ref={headingRef}
                   tabIndex={-1}
-                  className={`le-adv-title font-serif leading-tight tracking-tight ${compact ? "text-2xl" : "text-3xl"} ${headingCls}`}
+                  className={`le-check-title font-serif leading-tight tracking-tight ${compact ? "text-2xl" : "text-3xl"} ${headingCls}`}
                 >
                   {hotspot.label}
                 </h2>
                 <p className="font-mono text-sm tabular-nums text-accent-soft">{hotspotValue(hotspot.id, offer)}</p>
               </div>
-              <FlagChip flag={hotspot.flag} className={`le-adv-chip ${compact ? "mt-2" : "mt-3"}`} />
+              <FlagChip flag={hotspot.flag} className={`le-check-chip ${compact ? "mt-2" : "mt-3"}`} />
             </div>
           ) : null}
         </div>
@@ -1379,7 +1379,7 @@ function AdvisorPanel({
 
       {/* body: scrolls inside the card on desktop so the header and stepper stay put */}
       <div
-        data-advisor-body
+        data-explanation-body
         ref={bodyRef}
         className={`relative ${padX} ${sheet ? "" : `min-h-0 flex-auto overflow-y-auto overscroll-contain [scrollbar-width:thin] lg:min-h-[160px] ${hotspot ? "border-t border-paper/10" : ""} pb-5`}`}
       >
@@ -1390,7 +1390,7 @@ function AdvisorPanel({
             {sheet ? (
               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50">{hotspot.section}</p>
             ) : null}
-            <dl className={`le-adv-dl ${sheet ? "mt-3" : "mt-4"} space-y-4 text-[14px] leading-relaxed`}>
+            <dl className={`le-check-dl ${sheet ? "mt-3" : "mt-4"} space-y-4 text-[14px] leading-relaxed`}>
               <div>
                 <WhatItMeans text={hotspot.what} tip={hotspot.tip} />
               </div>
@@ -1423,7 +1423,7 @@ function AdvisorPanel({
               </h2>
             )}
             <p className="mt-3 text-[14px] leading-relaxed text-paper/70">
-              Look for the orange numbers on the estimate. The advisor explains each line in plain English, tells you why
+              Look for the orange numbers on the estimate. LoanEstimateCheck explains each line in plain English, tells you why
               it matters, and adds a smart question to your list.
             </p>
             <button
@@ -1438,24 +1438,24 @@ function AdvisorPanel({
 
       {/* pinned footer: Prev / Next + jump (desktop card only; the phone sheet has its own stepper) */}
       {hotspot && !sheet ? (
-        <div className={`le-adv-foot relative shrink-0 border-t border-paper/10 ${padX} ${compact ? "pb-5 pt-3" : "pb-6 pt-4 sm:pb-7"}`}>
-          <div className="le-adv-nav flex items-center justify-between gap-3">
+        <div className={`le-check-foot relative shrink-0 border-t border-paper/10 ${padX} ${compact ? "pb-5 pt-3" : "pb-6 pt-4 sm:pb-7"}`}>
+          <div className="le-check-nav flex items-center justify-between gap-3">
             <button
               onClick={onPrev}
-              className="le-adv-prev rounded-full border border-paper/20 px-3.5 py-2 text-sm transition-colors hover:border-paper/50"
+              className="le-check-prev rounded-full border border-paper/20 px-3.5 py-2 text-sm transition-colors hover:border-paper/50"
             >
               ← Prev
             </button>
-            <span className="le-adv-keys hidden font-mono text-[10px] text-paper/40 sm:inline">or use ← → keys</span>
+            <span className="le-check-keys hidden font-mono text-[10px] text-paper/40 sm:inline">or use ← → keys</span>
             <button
               onClick={onNext}
-              className="le-adv-next rounded-full bg-paper px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
+              className="le-check-next rounded-full bg-paper px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
             >
               Next line →
             </button>
           </div>
           {showJump ? (
-            <div className="le-adv-jump mt-3 text-center">
+            <div className="le-check-jump mt-3 text-center">
               <JumpButton remaining={remaining} onJump={onJump} />
             </div>
           ) : null}
@@ -1540,7 +1540,7 @@ function PhoneSheet({
   const h = panel.hotspot;
   const full = state === "full";
   const showJump = !panel.complete && panel.explored > 0 && panel.remaining > 0;
-  const status = `Advisor${h ? ` · ${panel.step}/${hotspots.length}` : ""}${panel.complete ? " · all explored ✓" : ""}`;
+  const status = `LoanEstimateCheck${h ? ` · ${panel.step}/${hotspots.length}` : ""}${panel.complete ? " · all explored ✓" : ""}`;
   const handle = <span aria-hidden className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-paper/25" />;
 
   if (state === "closed") {
@@ -1549,14 +1549,14 @@ function PhoneSheet({
         type="button"
         onClick={() => onState("peek")}
         aria-expanded={false}
-        aria-controls="advisor-sheet"
+        aria-controls="explanation-sheet"
         className="relative flex w-full items-baseline gap-2 px-5 pb-3 pt-3.5 text-left text-sm"
       >
         {handle}
-        {slim ? <span className="sr-only">Advisor minimised while you use your checklist: </span> : null}
+        {slim ? <span className="sr-only">LoanEstimateCheck minimised while you use your checklist: </span> : null}
         {/* "3/17 · Loan amount · Show ▴" */}
         <span className="shrink-0 font-mono text-[11px] tabular-nums text-paper/60">
-          {h ? `${panel.step}/${hotspots.length}` : "Advisor"}
+          {h ? `${panel.step}/${hotspots.length}` : "LoanEstimateCheck"}
         </span>
         <span aria-hidden className="shrink-0 text-paper/40">
           ·
@@ -1571,7 +1571,7 @@ function PhoneSheet({
   }
 
   return (
-    <section id="advisor-sheet" aria-label="Advisor explanation" className={`relative flex max-h-[78vh] flex-col ${full ? "" : "min-h-[13rem]"}`}>
+    <section id="explanation-sheet" aria-label="LoanEstimateCheck explanation" className={`relative flex max-h-[78vh] flex-col ${full ? "" : "min-h-[13rem]"}`}>
       {/* header: always visible */}
       <div className="relative shrink-0 px-5 pb-2 pt-4">
         <button
@@ -1594,7 +1594,7 @@ function PhoneSheet({
             type="button"
             onClick={() => onState(full ? "peek" : "closed")}
             aria-expanded={full ? true : undefined}
-            aria-label={full ? "Collapse explanation" : "Hide advisor"}
+            aria-label={full ? "Collapse explanation" : "Hide explanation"}
             className="shrink-0 rounded-full border border-paper/20 px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors hover:border-paper/50"
           >
             {full ? "Collapse ▾" : "Hide ▾"}
@@ -1611,7 +1611,7 @@ function PhoneSheet({
       {/* body: one-sentence peek (fixed height, 2 lines max), or the full scrollable explanation */}
       {full ? (
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-paper/10">
-          <AdvisorPanel {...panel} variant="sheet" />
+          <ExplanationPanel {...panel} variant="sheet" />
         </div>
       ) : (
         <div className="min-h-0 flex-1 px-5 pb-2">
@@ -1620,7 +1620,7 @@ function PhoneSheet({
               ? firstSentence(h.what)
               : panel.complete
                 ? "Every line explored. Tap Expand ▴ to copy or share your questions."
-                : "Look for the orange numbers on the estimate. The advisor explains each line and adds a question to your list."}
+                : "Look for the orange numbers on the estimate. LoanEstimateCheck explains each line and adds a question to your list."}
           </p>
         </div>
       )}
@@ -1716,7 +1716,7 @@ function QuestionList({
   shareState,
 }: {
   questions: Question[];
-  /** desktop (lg+): one tight header row — short label + meta, icon-only Copy / Share — so the advisor keeps height */
+  /** desktop (lg+): one tight header row — short label + meta, icon-only Copy / Share — so LoanEstimateCheck keeps height */
   compactDesktop?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -2139,7 +2139,7 @@ function CompareView({ added, onAddQuestions }: { added: boolean; onAddQuestions
   );
 }
 
-function CompareAdvisor() {
+function CompareExplanation() {
   const A = offers.A;
   const B = offers.B;
   return (
@@ -2148,7 +2148,7 @@ function CompareAdvisor() {
       <div className="relative">
         <div className="flex items-center gap-2">
           <span className="pulse-dot size-2 rounded-full bg-accent-2" aria-hidden />
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">Advisor · what&apos;s really different</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">LoanEstimateCheck · what&apos;s really different</p>
         </div>
         <h2 className="mt-5 font-serif text-3xl leading-tight tracking-tight">Lower rate, or lower upfront cost?</h2>
         <ul className="mt-5 space-y-3 text-[14px] leading-relaxed text-paper/85">
@@ -2178,7 +2178,7 @@ function CompareAdvisor() {
           </li>
         </ul>
         <p className="mt-6 border-t border-paper/10 pt-4 text-[12px] text-paper/50">
-          The advisor points out the trade-offs. You and a licensed loan officer make the call.
+          LoanEstimateCheck points out the trade-offs. You and a licensed loan officer make the call.
         </p>
       </div>
     </section>

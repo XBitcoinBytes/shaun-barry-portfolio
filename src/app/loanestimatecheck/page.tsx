@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
-import { LoanEstimateAdvisor } from "@/components/LoanEstimateAdvisor";
+import { LoanEstimateCheck } from "@/components/LoanEstimateCheck";
 
 const description =
   "Interactive demo: click through a sample Loan Estimate and get plain-English explanations, smart questions for your lender, and a side-by-side offer comparison. Educational demo with fictional data.";
 
 export const metadata: Metadata = {
-  title: "Loan Estimate Advisor — Interactive demo · Shaun Barry",
+  title: "LoanEstimateCheck — Interactive demo · Shaun Barry",
   description,
-  openGraph: { title: "Loan Estimate Advisor — Interactive demo", description, type: "website" },
-  twitter: { card: "summary_large_image", title: "Loan Estimate Advisor — Interactive demo", description },
+  openGraph: { title: "LoanEstimateCheck — Interactive demo", description, type: "website" },
+  twitter: { card: "summary_large_image", title: "LoanEstimateCheck — Interactive demo", description },
 };
 
 function Disclaimer({ compact = false }: { compact?: boolean }) {
@@ -44,7 +44,7 @@ function Disclaimer({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export default function LoanEstimateAdvisorPage() {
+export default function LoanEstimateCheckPage() {
   return (
     <>
       <a
@@ -77,8 +77,8 @@ export default function LoanEstimateAdvisorPage() {
                 </span>
                 <span className="font-mono text-[11px] text-muted">Consumer app · v1 prototype</span>
               </div>
-              <h1 className="mt-5 font-serif text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.98] tracking-[-0.02em] text-balance">
-                Loan Estimate <em className="text-accent">Advisor</em>
+              <h1 className="mt-5 font-serif text-[clamp(1.9rem,7vw,4.25rem)] leading-[0.98] tracking-[-0.02em] text-balance">
+                LoanEstimate<em className="text-accent">Check</em>
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2 text-pretty">
                 Every borrower gets a three-page Loan Estimate, and most don&apos;t know what to look at. Click any line
@@ -105,7 +105,7 @@ export default function LoanEstimateAdvisorPage() {
           </div>
 
           <div className="mt-8">
-            <LoanEstimateAdvisor />
+            <LoanEstimateCheck />
           </div>
 
           <section className="mt-8 grid gap-6 border-t border-line pt-7 md:grid-cols-3 lg:mt-16 lg:pt-12">
@@ -122,7 +122,7 @@ export default function LoanEstimateAdvisorPage() {
                 </>,
               ],
               ["Designed for trust", "Every explanation points back to the exact line on the form. No black boxes, no product pushing."],
-              ["Humans in the loop", "The advisor educates and prepares questions. Licensed loan officers advise and decide."],
+              ["Humans in the loop", "LoanEstimateCheck educates and prepares questions. Licensed loan officers advise and decide."],
             ] as [string, React.ReactNode][]).map(([t, d]) => (
               <div key={t}>
                 <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{t}</h2>

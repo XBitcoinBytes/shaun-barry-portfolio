@@ -13,7 +13,7 @@ const items = [
   { href: "/#side-projects", label: "More builds" },
 ];
 
-const DEMO_HREF = "/loan-estimate-advisor";
+const DEMO_HREF = "/loanestimatecheck";
 const EVAL_HREF = "/mortgage-advice-eval";
 
 export function Nav() {
@@ -165,7 +165,7 @@ export function Nav() {
               className={`flex items-center gap-2 py-3 text-lg tracking-tight ${onDemo ? "text-accent" : "text-ink"}`}
             >
               <span className="size-2 rounded-full bg-accent-2" aria-hidden />
-              Demo · Loan Estimate Advisor
+              Demo · LoanEstimateCheck
             </Link>
           </li>
           <li>

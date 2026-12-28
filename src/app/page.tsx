@@ -137,7 +137,7 @@ export default function Home() {
                   See the work <Arrow />
                 </a>
                 <Link
-                  href="/loan-estimate-advisor"
+                  href="/loanestimatecheck"
                   className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-colors hover:border-ink/50"
                 >
                   <span className="size-1.5 rounded-full bg-accent-2" aria-hidden />
@@ -614,13 +614,13 @@ export default function Home() {
               <li className="reveal flex min-w-0 flex-col rounded-2xl border border-line bg-white p-5">
                 <div className="flex items-center gap-3">
                   <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft font-mono text-[11px] font-semibold text-accent">LE</span>
-                  <h3 className="text-lg font-semibold leading-tight tracking-tight">Loan Estimate Advisor</h3>
+                  <h3 className="text-lg font-semibold leading-tight tracking-tight">LoanEstimateCheck</h3>
                 </div>
                 <p className="mt-3 text-sm leading-snug text-ink-2">Explains a Loan Estimate in plain English, flags what to ask, and compares offers.</p>
                 <p className="mt-2 text-xs leading-relaxed text-muted"><span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">My role</span>I designed the walkthrough and lender questions from my origination work, directed AI coding tools to build it, and tested it on a fictional sample Loan Estimate.</p>
                 <div className="mt-auto pt-4">
-                  <Link href="/loan-estimate-advisor" className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">Try the demo <span aria-hidden>→</span></Link>
-                  <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-muted"><a href="/videos/loan-estimate-advisor-explainer.mp4" className="underline-offset-4 hover:text-ink hover:underline">33-sec demo video</a></p>
+                  <Link href="/loanestimatecheck" className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">Try the demo <span aria-hidden>→</span></Link>
+                  <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-muted"><a href="/videos/loanestimatecheck-demo-explainer.mp4" className="underline-offset-4 hover:text-ink hover:underline">33-sec demo video</a></p>
                 </div>
               </li>
               <li className="reveal flex min-w-0 flex-col rounded-2xl border border-line bg-white p-5">

@@ -7,7 +7,7 @@ const routes = [
   "/mortgageeval",
   "/mortgage-ai-eval",
   "/mortgage-advice-eval",
-  "/loan-estimate-advisor",
+  "/loanestimatecheck",
   "/lender-ai-roadmap",
   "/bot-dashboard-design",
 ];
